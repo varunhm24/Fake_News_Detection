@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthDetect - Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>TruthDetect</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <h1>Fake News Detection System</h1>
+        <p>Machine Learning and Natural Language Processing</p>
+    </section>
+
+    <section class="card">
+        <h2>Analyze News Article</h2>
+        <p>Enter a news headline or complete article below.</p>
+
+        <form method="POST" action="/">
+            <textarea name="news" placeholder="Paste your news article here..." required>{{ submitted_news or '' }}</textarea>
+            <button type="submit">Analyze News</button>
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        {% if result %}
+            <div class="result {{ 'fake' if result == 'FAKE' else 'real' }}">
+                <h2>Prediction: {{ result }} NEWS</h2>
+                <p>The machine learning model classified this article as {{ result }}.</p>
+                <small>This is an automated prediction, not independent verification.</small>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="features">
+        <div><h3>TF-IDF</h3><p>Text feature extraction</p></div>
+        <div><h3>Linear SVM</h3><p>Machine learning classification</p></div>
+        <div><h3>SQLite</h3><p>Prediction history storage</p></div>
+    </section>
+</main>
+
+<footer>Fake News Detection System | Machine Learning & NLP</footer>
+
+</body>
+</html>
